@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stephanie Merry Christmas</title>
+<style>
+  body { margin:0; background:#000; overflow:hidden; font-family:sans-serif; }
+  canvas { position:fixed; inset:0; }
+  #controls {
+    position:fixed; top:10px; left:10px;
+    background:rgba(255,255,255,0.1); padding:10px; border-radius:8px;
+  }
+  button {
+    margin:4px; padding:6px 10px; border:none; border-radius:4px;
+    background:#ffd93b; font-weight:bold; cursor:pointer;
+  }
+  #title {
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    color:#fff; font-size:2em; text-align:center;
+    text-shadow:0 0 10px #ff3b3b, 0 0 20px #ffd93b;
+  }
+</style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="title">Stephanie<br>Merry Christmas</div>
+  <div id="controls">
+    <button onclick="toggle('snow')">❄️ Snow</button>
+    <button onclick="toggle('stars')">🌌 Stars</button>
+    <button onclick="toggle('santa')">🎅 Santa</button>
+    <button onclick="toggle('reindeer')">🦌 Reindeer</button>
+    <button onclick="toggle('penguin')">🐧 Penguin</button>
+    <button onclick="toggle('cat')">🐱 Cat</button>
+    <button onclick="toggle('sheep')">🐑 Sheep</button>
+    <button onclick="toggle('chip')">🐹 Chip</button>
+    <button onclick="toggle('capybara')">🦫 Capybara</button>
+    <button onclick="toggle('fanta')">✨ Fanta</button>
+  </div>
+
+<script>
+const c = document.getElementById("canvas");
+const ctx = c.getContext("2d");
+resize();
+window.onresize = resize;
+
+function resize(){
+  const DPR = window.devicePixelRatio || 1;
+  c.width = window.innerWidth * DPR;
+  c.height = window.innerHeight * DPR;
+  c.style.width = window.innerWidth + "px";
+  c.style.height = window.innerHeight + "px";
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.scale(DPR, DPR);
+}
+
+let active = {
+  snow:false, stars:false, santa:false, reindeer:false,
+  penguin:false, cat:false, sheep:false, chip:false,
+  capybara:false, fanta:false
+};
+function toggle(name){ active[name] = !active[name]; }
+
+// ❄️ Snow
+let snowflakes = Array.from({length:150},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*2+1}));
+function drawSnow(){
+  ctx.fillStyle="white"; ctx.globalAlpha=0.8;
+  snowflakes.forEach(f=>{
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+    f.y+=f.r*0.3; if(f.y>window.innerHeight){ f.y=0; f.x=Math.random()*window.innerWidth; }
+  });
+}
+
+// 🌌 Stars
+let stars = Array.from({length:100},()=>({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight*0.7}));
+function drawStars(){
+  ctx.fillStyle="white"; ctx.globalAlpha=1;
+  stars.forEach(s=>ctx.fillRect(s.x,s.y,2,2));
+}
+
+// 🎅 Santa
+function drawSanta(){
+  ctx.fillStyle="red"; ctx.globalAlpha=1;
+  let x=(Date.now()/10)%(window.innerWidth+200)-200;
+  let y=window.innerHeight*0.2+Math.sin(Date.now()/500)*20;
+  ctx.fillRect(x,y,80,30); // sleigh
+  ctx.fillStyle="brown";
+  for(let i=0;i<2;i++){ ctx.fillRect(x+100+i*50,y-10,30,10); } // reindeer
+}
+
+// 🦌 Reindeer
+function drawReindeer(){
+  ctx.fillStyle="saddlebrown";
+  ctx.fillRect(100,window.innerHeight*0.8-20,40,20);
+  ctx.fillRect(130,window.innerHeight*0.8-35,15,15);
+  ctx.fillStyle="white"; ctx.fillRect(132,window.innerHeight*0.8-33,5,5);
+}
+
+// 🐧 Penguin
+function drawPenguin(){
+  let ax=300, ay=window.innerHeight*0.85;
+  ctx.fillStyle="black";
+  ctx.beginPath(); ctx.arc(ax,ay,20,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="white"; ctx.beginPath(); ctx.arc(ax,ay+5,12,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="orange"; ctx.fillRect(ax-5,ay-20,10,6);
+}
+
+// 🐱 Cat
+function drawCat(){
+  let ax=500, ay=window.innerHeight*0.82;
+  ctx.fillStyle="gray";
+  ctx.beginPath(); ctx.arc(ax,ay,20,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="darkgray";
+  ctx.beginPath(); ctx.arc(ax,ay-20,15,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="pink"; ctx.beginPath(); ctx.arc(ax-10,ay-25,5,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(ax+10,ay-25,5,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="black"; ctx.fillRect(ax-5,ay-22,4,4); ctx.fillRect(ax+5,ay-22,4,4);
+}
+
+// 🐑 Sheep
+function drawSheep(){
+  let ax=200, ay=window.innerHeight*0.9;
+  ctx.fillStyle="white";
+  ctx.beginPath(); ctx.arc(ax,ay,25,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="gray"; ctx.beginPath(); ctx.arc(ax-30,ay-5,15,0,Math.PI*2); ctx.fill();
+}
+
+// 🐹 Chip (hamster)
+function drawChip(){
+  let ax=400, ay=window.innerHeight*0.9;
+  ctx.fillStyle="tan";
+  ctx.beginPath(); ctx.arc(ax,ay,20,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="white"; ctx.beginPath(); ctx.arc(ax,ay+5,10,0,Math.PI*2); ctx.fill();
+}
+
+// 🦫 Capybara
+function drawCapybara(){
+  let ax=600, ay=window.innerHeight*0.9;
+  ctx.fillStyle="peru";
+  ctx.beginPath(); ctx.ellipse(ax,ay,40,20,0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="saddlebrown"; ctx.beginPath(); ctx.arc(ax+30,ay-10,15,0,Math.PI*2); ctx.fill();
+}
+
+// ✨ Fanta (special creature)
+function drawFanta(){
+  let ax=700, ay=window.innerHeight*0.85;
+  ctx.fillStyle="violet";
+  ctx.beginPath(); ctx.arc(ax,ay,25,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle="yellow";
+  ctx.beginPath(); ctx.arc(ax,ay-20,10,0,Math.PI*2); ctx.fill();
+}
+
+function loop(){
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+  if(active.stars) drawStars();
+  if(active.snow) drawSnow();
+  if(active.santa) drawSanta();
+  if(active.reindeer) drawReindeer();
+  if(active.penguin) drawPenguin();
+  if(active.cat) drawCat();
+  if(active.sheep) drawSheep();
+  if(active.chip) drawChip();
+  if(active.capybara) drawCapybara();
+  if(active.fanta) drawFanta();
+
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
